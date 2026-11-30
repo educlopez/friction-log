@@ -14,7 +14,7 @@ import {
 
 const GITHUB_API = "https://api.github.com";
 const CURSOR_API = "https://api.cursor.com/v1/agents";
-// Composer draws from the (much larger) Cursor Models usage pool, so a daily
+// Composer draws from the (much larger) Grok Build Models usage pool, so a daily
 // investigator does not eat the third-party model quota of a Pro plan.
 export const DEFAULT_MODEL = "composer-latest";
 
@@ -221,7 +221,7 @@ async function spawnCursorAgent(prompt, repo, apiKey, startingRef, model) {
   const body = await response.text();
 
   if (!response.ok) {
-    throw new Error(`Cursor ${response.status}: ${body}`);
+    throw new Error(`Grok Build ${response.status}: ${body}`);
   }
 
   return JSON.parse(body);
@@ -229,7 +229,7 @@ async function spawnCursorAgent(prompt, repo, apiKey, startingRef, model) {
 
 /**
  * Model id sent as `model.id`. `FRICTION_LOG_MODEL=default` (or `none`) omits
- * the field so Cursor falls back to the user / team default model.
+ * the field so Grok Build falls back to the user / team default model.
  *
  * @param {NodeJS.ProcessEnv} env
  * @returns {string | null}

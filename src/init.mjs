@@ -131,7 +131,7 @@ export async function initRepo(repo, destRoot, options = {}) {
       from: "templates/friction.yml",
       to: ".github/ISSUE_TEMPLATE/friction.yml",
     },
-    // One rendered copy per harness skill convention. Cursor loads the
+    // One rendered copy per harness skill convention. Grok Build loads the
     // investigator; Claude Code loads the same policy when you hit friction
     // locally. `init --force` re-syncs both from the template.
     {

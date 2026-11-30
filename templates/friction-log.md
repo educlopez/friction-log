@@ -45,7 +45,7 @@ The `Friction log` GitHub Action runs on the schedule in
 across repos if you install in several. It uses `educlopez/friction-log@v1` to
 list open `friction` issues whose `author_association` is `OWNER`, `MEMBER`,
 or `COLLABORATOR` and, when any are eligible and `CURSOR_API_KEY` is set,
-spawn one Cursor Cloud Agent on `{{REPO}}` `main`. Issues from any other
+spawn one Grok Build Cloud Agent on `{{REPO}}` `main`. Issues from any other
 association are ignored. Relabeling a third-party issue does not change
 `author_association`; a collaborator who wants that report investigated files
 a new friction issue in their own name and quotes the useful parts as data.
@@ -95,6 +95,6 @@ numbers in `result.unclaimed`. They can draw a second agent later that day.
 | Actions → Friction log → Run workflow    | Manual sweep (`dry_run`, `force`).      |
 
 Create the `friction` label (color `#D4A017`) if it does not exist. Add a
-repository secret `CURSOR_API_KEY` (Cursor Dashboard → API Keys) so the daily
+repository secret `CURSOR_API_KEY` (Grok Build Dashboard → API Keys) so the daily
 job can spawn an investigator. Without that secret the Action still scans and
 exits successfully.

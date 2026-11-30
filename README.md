@@ -1,7 +1,7 @@
 # friction-log
 
 A **friction log** for repositories worked on by coding agents, kept as GitHub
-issues instead of files in the tree — plus a daily [Cursor Cloud
+issues instead of files in the tree — plus a daily [Grok Build Cloud
 Agent](https://cursor.com/agents) that investigates them.
 
 This repo is the reusable engine: a GitHub Action, a CLI, and the templates each
@@ -55,7 +55,7 @@ sequenceDiagram
     participant Agent as Agent mid-task
     participant Issues as GitHub issues
     participant Sweep as friction-log Action
-    participant Investigator as Cursor Cloud Agent
+    participant Investigator as Grok Build Cloud Agent
 
     Agent->>Issues: hits a papercut, out of scope → opens "Friction: …"
     Human->>Issues: or files one from the issue form
@@ -179,7 +179,7 @@ That writes:
 - `AGENTS.md` — a marked section, appended; an existing file is never overwritten
 
 Both skill copies and the `AGENTS.md` section exist because harnesses disagree
-about where to look: Cursor and Claude Code load skills from their own
+about where to look: Grok Build and Claude Code load skills from their own
 directories, while others read a single root
 [`AGENTS.md`](https://agents.md). Install all of them and it does not matter
 which agent is driving. `init --force` re-syncs from one template — note that it
@@ -189,7 +189,7 @@ than force.
 Then:
 
 1. Create the `friction` label (color `#D4A017`)
-2. Add repository secret `CURSOR_API_KEY` ([Cursor API keys](https://cursor.com/dashboard?tab=integrations))
+2. Add repository secret `CURSOR_API_KEY` ([Grok Build API keys](https://cursor.com/dashboard?tab=integrations))
 3. Stagger the cron minute if you install in several repos
 4. Optional kill switch: repository variable `FRICTION_LOG_PAUSED=true`
 5. Run your formatter over the generated files — templates are written plain, and a repo whose CI runs `prettier --check` (or similar) will flag them otherwise
@@ -267,7 +267,7 @@ $ FRICTION_LOG_REPO=educlopez/friction-log GH_TOKEN=$(gh auth token) \
 | `FRICTION_LOG_OWNER`  | Comma-separated logins that can unskip and claim (defaults to repo owner)    |
 | `FRICTION_LOG_ALLOWED_ASSOCIATIONS` | Comma-separated `author_association` allow list (default `OWNER,MEMBER,COLLABORATOR`) |
 | `FRICTION_LOG_REF`    | Starting git ref (default `main`)                                           |
-| `FRICTION_LOG_MODEL`  | Cursor model id (default `composer-latest`; `default` uses your Cursor default) |
+| `FRICTION_LOG_MODEL`  | Grok Build model id (default `composer-latest`; `default` uses your Grok Build default) |
 | `FRICTION_LOG_PAUSED` | `true` to scan without spawning                                             |
 
 ## GitHub Action

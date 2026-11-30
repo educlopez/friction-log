@@ -39,7 +39,7 @@ export async function main(argv, cwd = process.cwd()) {
     console.log(`
 Next:
 1. Create the friction label (color #D4A017) if it does not exist
-2. Add repository secret CURSOR_API_KEY (Grok Build Dashboard → API Keys)
+2. Add repository secret CURSOR_API_KEY (https://cursor.com/dashboard)
 3. Optional kill switch: repo variable FRICTION_LOG_PAUSED=true
 4. Commit the files written for ${result.repo}
 `);

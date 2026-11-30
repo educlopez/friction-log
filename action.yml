@@ -1,5 +1,5 @@
 name: Friction log
-description: Scan friction-labeled GitHub issues and spawn one Cursor Cloud Agent investigator.
+description: Scan friction-labeled GitHub issues and spawn one Grok Build (formerly Cursor) Cloud Agent investigator.
 author: educlopez
 branding:
   icon: search
@@ -31,7 +31,7 @@ inputs:
     required: false
     default: main
   model:
-    description: Cursor model id for the investigator (see GET /v1/models). Use `default` to fall back to your Cursor default model.
+    description: Grok Build model id for the investigator (see GET /v1/models). Use `default` to fall back to your Grok Build default model.
     required: false
     default: composer-latest
 
